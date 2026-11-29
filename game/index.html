@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101623'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd94d'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #101623;
+    color: #eef2f8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    width: 1280px;
+    max-width: 100vw;
+    padding: 10px 12px 6px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  header h1 { font-size: 22px; letter-spacing: 0.5px; }
+  header h1 span { color: #ffd94d; }
+  header p { color: #9fb0c8; font-size: 13px; }
+  #toolbar {
+    width: 1280px;
+    max-width: 100vw;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #1a2436;
+    border-top: 1px solid #2c3a52;
+    border-bottom: 1px solid #2c3a52;
+  }
+  .tool-button, .action-button {
+    background: #243150;
+    color: #eef2f8;
+    border: 1px solid #3a4a68;
+    border-radius: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tool-button:hover, .action-button:hover { background: #2f4066; }
+  .tool-button.active, .action-button.active {
+    background: #ffd94d;
+    color: #221a05;
+    border-color: #ffd94d;
+  }
+  .tool-name { font-weight: 700; font-size: 14px; }
+  .tool-key {
+    background: rgba(0,0,0,0.25);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tool-button.active .tool-key { background: rgba(0,0,0,0.18); }
+  .tool-hint { font-size: 11px; color: #9fb0c8; }
+  .tool-button.active .tool-hint { color: #5a4a10; }
+  .toolbar-separator { width: 1px; background: #2c3a52; margin: 4px 4px; }
+  #hud {
+    width: 1280px;
+    max-width: 100vw;
+    display: flex;
+    gap: 26px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #141d2e;
+  }
+  #hud b { color: #ffd94d; }
+  #hud .hud-label { color: #9fb0c8; margin-right: 5px; }
+  #scene-hint { color: #ffd94d; font-style: italic; }
+  #game-canvas {
+    display: block;
+    width: 1280px;
+    max-width: 100vw;
+    height: 720px;
+    max-height: calc(100vh - 190px);
+    background: #2c4a6e;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  footer {
+    width: 1280px;
+    max-width: 100vw;
+    padding: 7px 12px 12px;
+    color: #7e90ab;
+    font-size: 12px;
+  }
+  footer kbd {
+    background: #243150;
+    border: 1px solid #3a4a68;
+    border-radius: 4px;
+    padding: 0 5px;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>TUMBLE<span>WORKS</span></h1>
+  <p>A physics sandbox — build it, knock it down, knock the stars off.</p>
+</header>
+<nav id="toolbar" aria-label="Build and spawn toolbar"></nav>
+<div id="hud">
+  <span><span class="hud-label">Score</span><b id="score-value">0</b></span>
+  <span><span class="hud-label">Stars</span><b id="stars-value">0/3</b></span>
+  <span><span class="hud-label">Tool</span><b id="active-tool">Grab</b></span>
+  <span><span class="hud-label">Parts</span><b id="bodies-value">0</b></span>
+  <span><span class="hud-label">FPS</span><b id="fps-value">0</b></span>
+  <span id="scene-hint"></span>
+</div>
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+<div id="toolbar-actions" style="width:1280px;max-width:100vw;display:flex;gap:6px;padding:8px 12px;background:#1a2436;">
+  <button class="action-button" id="wind-button">Wind: off</button>
+  <button class="action-button" id="gravity-button">Gravity: Earth</button>
+  <button class="action-button" id="scene-button">Scene: Tower</button>
+  <button class="action-button" id="reset-button">Reset scene</button>
+  <button class="action-button" id="pause-button">Pause</button>
+  <button class="action-button" id="sound-button">Sound: on</button>
+</div>
+<footer>
+  <kbd>1</kbd>–<kbd>7</kbd> tools &nbsp;·&nbsp; <kbd>W</kbd> wind &nbsp;·&nbsp; <kbd>G</kbd> gravity &nbsp;·&nbsp; <kbd>C</kbd> next scene &nbsp;·&nbsp; <kbd>R</kbd> reset &nbsp;·&nbsp; <kbd>Space</kbd> pause &nbsp;·&nbsp; drag with Grab to throw parts, click with a spawn tool to drop them.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
